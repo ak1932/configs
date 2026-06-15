@@ -4,7 +4,6 @@ require "settings"
 -- plugins
 require "plugins.plugins"
 require "plugins.telescope_config"
-require "plugins.treesitter_config"
 require "plugins.lualine_config"
 require "plugins.other_plugins_config"
 

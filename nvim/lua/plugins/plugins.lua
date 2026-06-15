@@ -1,239 +1,230 @@
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-  vim.fn.system({
-    "git",
-    "clone",
-    "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable",     -- latest stable release
-    lazypath,
-  })
-end
-vim.opt.rtp:prepend(lazypath)
+vim.pack.add({
+  -- LSP
+  { src = "https://github.com/williamboman/mason.nvim" },
+  { src = "https://github.com/williamboman/mason-lspconfig.nvim" },
+  { src = "https://github.com/neovim/nvim-lspconfig" },
 
-require("lazy").setup({
-  --- LSP
+  -- Folding
+  { src = "https://github.com/kevinhwang91/promise-async" },
   {
-    "williamboman/mason.nvim",
-    "williamboman/mason-lspconfig.nvim",
-    "neovim/nvim-lspconfig",
+    src = "https://github.com/kevinhwang91/nvim-ufo",
+    depends = { "promise-async" },
   },
 
-  --- Folding
-  { 'kevinhwang91/nvim-ufo',        dependencies = { 'kevinhwang91/promise-async' } },
+  -- Completion
+  { src = "https://github.com/rafamadriz/friendly-snippets" },
+  { src = "https://github.com/L3MON4D3/LuaSnip" },
 
+  { src = "https://github.com/saghen/blink.lib" },
   {
-    'saghen/blink.cmp',
-    -- optional: provides snippets for the snippet source
-    dependencies = { 'rafamadriz/friendly-snippets', 'L3MON4D3/LuaSnip', version = 'v2.*' },
-
-    -- use a release tag to download pre-built binaries
-    version = '1.*',
-    -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
-    -- build = 'cargo build --release',
-    -- If you use nix, you can build from source using latest nightly rust with:
-    -- build = 'nix run .#build-plugin',
-
-    ---@module 'blink.cmp'
-    ---@type blink.cmp.Config
-    opts = {
-      -- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
-      -- 'super-tab' for mappings similar to vscode (tab to accept)
-      -- 'enter' for enter to accept
-      -- 'none' for no mappings
-      --
-      -- All presets have the following mappings:
-      -- C-space: Open menu or open docs if already open
-      -- C-n/C-p or Up/Down: Select next/previous item
-      -- C-e: Hide menu
-      -- C-k: Toggle signature help (if signature.enabled = true)
-      --
-      -- See :h blink-cmp-config-keymap for defining your own keymap
-      keymap = { preset = 'enter' },
-
-      appearance = {
-        -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
-        -- Adjusts spacing to ensure icons are aligned
-        nerd_font_variant = 'mono'
-      },
-
-      -- (Default) Only show the documentation popup when manually triggered
-      completion = { documentation = { auto_show = false } },
-
-      snippets = { preset = 'luasnip' },
-      -- ensure you have the `snippets` source (enabled by default)
-      sources = {
-        default = { 'lsp', 'path', 'snippets', 'buffer' },
-      },
-      -- Default list of enabled providers defined so that you can extend it
-      -- elsewhere in your config, without redefining it, due to `opts_extend`
-
-      -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-      -- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
-      -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
-      --
-      -- See the fuzzy documentation for more information
-      fuzzy = { implementation = "prefer_rust_with_warning" }
+    src = "https://github.com/saghen/blink.cmp",
+    depends = {
+      "blink.lib",
+      "friendly-snippets",
+      "LuaSnip",
     },
-    opts_extend = { "sources.default" }
   },
 
-  -- Tmux movement with nvim
+  -- Tmux navigation
   {
-    'alexghergh/nvim-tmux-navigation',
-    config = function()
-      require 'nvim-tmux-navigation'.setup {
-        disable_when_zoomed = true,         -- defaults to false
-        keybindings = {
-          left = "<C-h>",
-          down = "<C-j>",
-          up = "<C-k>",
-          right = "<C-l>",
-          last_active = "<C-\\>",
-          next = "<C-Space>",
-        }
-      }
-    end
+    src = "https://github.com/alexghergh/nvim-tmux-navigation",
   },
 
-  -- cd to project root automatically and search through recent projects
+  -- Project management
   {
-    "ahmedkhalf/project.nvim",
-    config = function()
-      require("project_nvim").setup {}
-    end
+    src = "https://github.com/DrKJeff16/project.nvim",
   },
 
   -- Arduino
-  { 'stevearc/vim-arduino' },
-  { 'sudar/vim-arduino-syntax' },
-
+  { src = "https://github.com/stevearc/vim-arduino" },
+  { src = "https://github.com/sudar/vim-arduino-syntax" },
 
   -- Appearance
-  { "shaunsingh/nord.nvim",         lazy = false,                                 priority = 1000 },
-  { "catppuccin/nvim",              name = "catppuccin",                          lazy = false,   priority = 1000 },
-
-  { 'kyazdani42/nvim-web-devicons', lazy = false,                                 priority = 1000 },
-
-  -- Comments actions in nvim
   {
-    'numToStr/Comment.nvim',
-    lazy = false,
+    src = "https://github.com/shaunsingh/nord.nvim",
+  },
+  {
+    src = "https://github.com/catppuccin/nvim",
+    name = "catppuccin",
+  },
+  {
+    src = "https://github.com/kyazdani42/nvim-web-devicons",
   },
 
-  { "lukas-reineke/indent-blankline.nvim" },
-
+  -- Comments
   {
-    'windwp/nvim-autopairs',
+    src = "https://github.com/numToStr/Comment.nvim",
+  },
+
+  -- Indent guides
+  {
+    src = "https://github.com/lukas-reineke/indent-blankline.nvim",
+  },
+
+  -- Autopairs
+  {
+    src = "https://github.com/windwp/nvim-autopairs",
     event = "InsertEnter",
-    config = true
   },
+
+  -- Surround
   {
-    "kylechui/nvim-surround",
-    version = "*",     -- Use for stability; omit to use `main` branch for the latest features
+    src = "https://github.com/kylechui/nvim-surround",
     event = "VeryLazy",
   },
 
   -- Telescope
   {
-    'nvim-telescope/telescope.nvim',
-    dependencies = { 'nvim-lua/plenary.nvim' }
+    src = "https://github.com/nvim-lua/plenary.nvim",
+  },
+  {
+    src = "https://github.com/nvim-telescope/telescope.nvim",
+    depends = { "plenary.nvim" },
   },
 
+  -- Treesitter
   {
-    'nvim-treesitter/nvim-treesitter',
-    run = ':TSUpdate'
+    src = "https://github.com/nvim-treesitter/nvim-treesitter",
   },
 
-  { 'nvim-lualine/lualine.nvim' },
-
+  -- Statusline
   {
-    'akinsho/flutter-tools.nvim',
-    dependencies = {
-      'nvim-lua/plenary.nvim',
-      'stevearc/dressing.nvim',       -- optional for vim.ui.select
+    src = "https://github.com/nvim-lualine/lualine.nvim",
+  },
+
+  -- Flutter
+  {
+    src = "https://github.com/stevearc/dressing.nvim",
+  },
+  {
+    src = "https://github.com/akinsho/flutter-tools.nvim",
+    depends = {
+      "plenary.nvim",
+      "dressing.nvim",
     },
   },
 
-  -- Startup screen for nvim
+  -- Startup screen
   {
-    'goolord/alpha-nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons' },
-    config = function()
-      require 'alpha'.setup(require 'alpha.themes.theta'.config)
-    end
+    src = "https://github.com/goolord/alpha-nvim",
+    depends = {
+      "nvim-web-devicons",
+    },
   },
 
+  -- File explorer
   {
-    'stevearc/oil.nvim',
-    opts = {},
-    -- Optional dependencies
-    dependencies = { "nvim-tree/nvim-web-devicons" },
+    src = "https://github.com/stevearc/oil.nvim",
+    depends = {
+      "nvim-web-devicons",
+    },
   },
-  {
-    'lewis6991/gitsigns.nvim'
 
-  },
+  -- Git signs
   {
-    "epwalsh/obsidian.nvim",
-    version = "*", -- recommended, use latest release instead of latest commit
-    lazy = true,
+    src = "https://github.com/lewis6991/gitsigns.nvim",
+  },
+
+  -- Obsidian
+  {
+    src = "https://github.com/epwalsh/obsidian.nvim",
     ft = "markdown",
-    -- Replace the above line with this if you only want to load obsidian.nvim for markdown files in your vault:
-    -- event = {
-    --   -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand'.
-    --   -- E.g. "BufReadPre " .. vim.fn.expand "~" .. "/my-vault/*.md"
-    --   -- refer to `:h file-pattern` for more examples
-    --   "BufReadPre path/to/my-vault/*.md",
-    --   "BufNewFile path/to/my-vault/*.md",
-    -- },
-    dependencies = {
-      -- Required.
-      "nvim-lua/plenary.nvim",
-
-      -- see below for full list of optional dependencies 👇
+    depends = {
+      "plenary.nvim",
     },
-    follow_url_func = function(url)
-        -- Open the URL in the default web browser.
-        vim.fn.jobstart({"open", url})  -- Mac OS
-        -- vim.fn.jobstart({"xdg-open", url})  -- linux
-        -- vim.cmd(':silent exec "!start ' .. url .. '"') -- Windows
-        -- vim.ui.open(url) -- need Neovim 0.10.0+
+  },
+})
+
+-- blink.cmp
+local cmp = require('blink.cmp')
+cmp.build():wait(60000)
+cmp.setup({
+  keymap = { preset = "enter" },
+
+  appearance = {
+    nerd_font_variant = "mono",
+  },
+
+  completion = {
+    documentation = {
+      auto_show = false,
+    },
+  },
+
+  snippets = {
+    preset = "luasnip",
+  },
+
+  sources = {
+    default = { "lsp", "path", "snippets", "buffer" },
+  },
+
+  fuzzy = {
+    implementation = "prefer_rust_with_warning",
+  },
+})
+
+-- nvim-tmux-navigation
+require("nvim-tmux-navigation").setup({
+  disable_when_zoomed = true,
+  keybindings = {
+    left = "<C-h>",
+    down = "<C-j>",
+    up = "<C-k>",
+    right = "<C-l>",
+    last_active = "<C-\\>",
+    next = "<C-Space>",
+  },
+})
+
+-- project.nvim
+require("project_nvim").setup({})
+
+-- Comment.nvim
+require("Comment").setup({})
+
+-- nvim-autopairs
+require("nvim-autopairs").setup({})
+
+-- alpha
+require("alpha").setup(require("alpha.themes.theta").config)
+
+-- oil
+require("oil").setup({})
+
+-- obsidian
+require("obsidian").setup({
+  workspaces = {
+    {
+      name = "personal",
+      path = "~/Documents/Obsidian",
+    },
+  },
+
+  follow_url_func = function(url)
+    vim.fn.jobstart({ "xdg-open", url })
+  end,
+
+  mappings = {
+    ["gf"] = {
+      action = function()
+        return require("obsidian").util.gf_passthrough()
       end,
-    opts = {
-      workspaces = {
-        {
-          name = "personal",
-          path = "~/Documents/Obsidian",
-        },
-      },
-
-     mappings = {
-        -- Overrides the 'gf' mapping to work on markdown/wiki links within your vault.
-        ["gf"] = {
-          action = function()
-            return require("obsidian").util.gf_passthrough()
-          end,
-          opts = { noremap = false, expr = true, buffer = true },
-        },
-        -- Toggle check-boxes.
-        ["<leader>ch"] = {
-          action = function()
-            return require("obsidian").util.toggle_checkbox()
-          end,
-          opts = { buffer = true },
-        },
-        -- Smart action depending on context, either follow link or toggle checkbox.
-        ["<cr>"] = {
-          action = function()
-            return require("obsidian").util.smart_action()
-          end,
-          opts = { buffer = true, expr = true },
-        }
-      },
-
-      -- see below for full list of options 👇
+      opts = { noremap = false, expr = true, buffer = true },
     },
-  }
 
+    ["<leader>ch"] = {
+      action = function()
+        return require("obsidian").util.toggle_checkbox()
+      end,
+      opts = { buffer = true },
+    },
+
+    ["<cr>"] = {
+      action = function()
+        return require("obsidian").util.smart_action()
+      end,
+      opts = { buffer = true, expr = true },
+    },
+  },
 })
